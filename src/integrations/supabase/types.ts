@@ -14,13 +14,70 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      certificates: {
+        Row: {
+          category: string
+          created_at: string
+          created_by: string | null
+          credential_id: string | null
+          description: string | null
+          file_path: string | null
+          file_type: string | null
+          id: string
+          is_published: boolean
+          issue_date: string | null
+          issuer: string
+          name: string
+          sort_order: number
+          updated_at: string
+          verification_url: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          category: string
+          created_at?: string
+          created_by?: string | null
+          credential_id?: string | null
+          description?: string | null
+          file_path?: string | null
+          file_type?: string | null
+          id?: string
+          is_published?: boolean
+          issue_date?: string | null
+          issuer: string
+          name: string
+          sort_order?: number
+          updated_at?: string
+          verification_url?: string | null
+        }
+        Update: {
+          category?: string
+          created_at?: string
+          created_by?: string | null
+          credential_id?: string | null
+          description?: string | null
+          file_path?: string | null
+          file_type?: string | null
+          id?: string
+          is_published?: boolean
+          issue_date?: string | null
+          issuer?: string
+          name?: string
+          sort_order?: number
+          updated_at?: string
+          verification_url?: string | null
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      is_certificate_manager: {
+        Args: Record<PropertyKey, never>
+        Returns: boolean
+      }
     }
     Enums: {
       [_ in never]: never
