@@ -35,51 +35,74 @@ export const featuredProjects: PortfolioProject[] = [
     slug: "axiom",
     name: "Axiom",
     category: "AI-native language / Research",
-    summary: "An experimental AI-native programming language in Rust, exploring intent blocks, declared capabilities, built-in AI constructs and a hash-chained execution ledger.",
+    summary:
+      "An experimental AI-native programming language in Rust, exploring intent blocks, declared capabilities, built-in AI constructs and a hash-chained execution ledger.",
     language: "Rust",
     repoName: "Axiom",
     repoUrl: "https://github.com/uzankhan/Axiom",
     note: "Alpha software. Review its security limitations before running code.",
     style: "language",
-    features: ["Intent-based program structure", "Declared capabilities", "Native AI constructs", "Hash-chained execution ledger"],
-    technologies: ["Rust", "AI", "Capability security"],
+    features: [
+      "Intent-based program structure",
+      "Declared capabilities",
+      "Native AI constructs",
+      "Hash-chained execution ledger",
+    ],
+    technologies: ["Rust", "AI", "Declared capabilities (alpha)"],
   },
   {
     slug: "numnumdock",
     name: "NumNumDock",
     category: "Local AI / Developer tool",
-    summary: "A local-first workflow for running open-source language models in isolated Docker containers, with hardware-aware suggestions and a protected local API proxy.",
+    summary:
+      "A local-first workflow for running open-source language models in isolated Docker containers, with hardware-aware suggestions and a protected local API proxy.",
     language: "Python",
     repoName: "NumNumDock",
     repoUrl: "https://github.com/uzankhan/NumNumDock",
     liveUrl: "https://pypi.org/project/numnumdock/",
     style: "local-ai",
-    features: ["Local model setup", "Hardware-aware model suggestions", "Isolated Docker networking", "Protected local API proxy"],
+    features: [
+      "Local model setup",
+      "Hardware-aware model suggestions",
+      "Isolated Docker networking",
+      "Protected local API proxy",
+    ],
     technologies: ["Python", "Docker", "Ollama"],
   },
   {
     slug: "cyber-knights",
     name: "Cyber Knights",
     category: "Cybersecurity education",
-    summary: "A cybersecurity learning portal with a structured handbook, role-based learning spaces and an animated Three.js environment.",
+    summary:
+      "A cybersecurity learning portal with a structured handbook, role-based learning spaces and an animated Three.js environment.",
     language: "JavaScript",
     repoName: "cyber-knights-portal",
     repoUrl: "https://github.com/uzankhan/cyber-knights-portal",
     liveUrl: "https://cyber-knights.pages.dev",
     style: "education",
-    features: ["Structured learning handbook", "Student, teacher and administrator roles", "Three.js visual environment"],
+    features: [
+      "Structured learning handbook",
+      "Student, teacher and administrator roles",
+      "Three.js visual environment",
+    ],
     technologies: ["JavaScript", "Three.js", "WebGL"],
   },
   {
     slug: "swordflow",
     name: "Swordflow",
     category: "Browser experiment / Motion control",
-    summary: "A browser-based motion-control experience with sword-swarm and procedural dragon modes. Camera frames are processed locally and are not uploaded or stored.",
+    summary:
+      "A browser-based motion-control experience with sword-swarm and procedural dragon modes. Camera frames are processed locally and are not uploaded or stored.",
     language: "TypeScript",
     repoName: "Swordflow",
     repoUrl: "https://github.com/uzankhan/Swordflow",
     style: "motion",
-    features: ["Two motion-control modes", "Local camera-frame processing", "Mouse fallback when a camera is unavailable", "Procedural dragon character"],
+    features: [
+      "Two motion-control modes",
+      "Local camera-frame processing",
+      "Mouse fallback when a camera is unavailable",
+      "Procedural dragon character",
+    ],
     technologies: ["TypeScript", "Vite", "MediaPipe Vision"],
   },
   {
@@ -96,12 +119,17 @@ export const featuredProjects: PortfolioProject[] = [
     slug: "hcm-real-time-data-platform",
     name: "HCM Real-Time Data Platform",
     category: "Cloud & data engineering",
-    summary: "A serverless AWS data platform ingesting USAJOBS, BLS and exchange-rate data and routing it through SNS/SQS FIFO queues to Snowflake, SQL Server and S3.",
+    summary:
+      "An AWS data-pipeline codebase that ingests USAJOBS, BLS and exchange-rate data into S3, routes benchmark and FX events through SNS/SQS FIFO processing, and loads job data from S3 through a separate Glue job.",
     language: "Python",
     repoName: "hcm-real-time-data-platform",
     repoUrl: "https://github.com/uzankhan/hcm-real-time-data-platform",
     style: "data",
-    features: ["Multi-source data ingestion", "SNS and SQS FIFO routing", "Snowflake, SQL Server and S3 destinations"],
+    features: [
+      "USAJOBS, BLS and exchange-rate ingestion",
+      "SNS/SQS FIFO routing for benchmark and FX events",
+      "A separate Glue job loads job data from S3",
+    ],
     technologies: ["Python", "AWS", "SNS/SQS", "Snowflake", "SQL Server"],
   },
 ];
@@ -110,30 +138,101 @@ export const expertiseDomains = [
   {
     number: "01",
     title: "Cloud Data Engineering",
-    description: "Designing data flows that connect collection, orchestration, processing, storage and analytics.",
+    description:
+      "Designing data flows that connect collection, orchestration, processing, storage and analytics.",
     tags: ["AWS", "Kafka", "Airflow", "dbt", "Snowflake", "Redshift", "Microsoft Fabric", "SQL"],
   },
   {
     number: "02",
     title: "Artificial Intelligence",
-    description: "Exploring local-first AI, open-source model ecosystems and practical AI-assisted software workflows.",
-    tags: ["Open-source LLMs", "Local inference", "AI workflows", "Automation", "AI-integrated software"],
+    description:
+      "Exploring local-first AI, open-source model ecosystems and practical AI-assisted software workflows.",
+    tags: [
+      "Open-source LLMs",
+      "Local inference",
+      "AI workflows",
+      "Automation",
+      "AI-integrated software",
+    ],
   },
   {
     number: "03",
     title: "Cyber Security",
-    description: "Security research and assessment through an educational, defensive and security-first lens.",
-    tags: ["Web testing", "OSINT", "Reverse engineering", "Digital forensics", "Security assessments"],
+    description:
+      "Security research and assessment through an educational, defensive and security-first lens.",
+    tags: [
+      "Web testing",
+      "OSINT",
+      "Reverse engineering",
+      "Digital forensics",
+      "Security assessments",
+    ],
   },
 ];
 
 export const skillGroups = [
-  { title: "Programming", tags: ["Python", "JavaScript", "TypeScript", "Rust", "SQL", "KQL", "Bash", "HTML", "CSS"] },
-  { title: "Cloud & Infrastructure", tags: ["AWS", "Azure", "Amazon S3", "Lambda", "EC2", "SQS", "SNS", "EventBridge", "VPC", "Docker", "Terraform", "Kubernetes"] },
-  { title: "Data Engineering", tags: ["Apache Kafka", "Apache Airflow", "dbt", "Snowflake", "Amazon Redshift", "Microsoft Fabric", "Supabase", "Web scraping"] },
-  { title: "AI & Machine Learning", tags: ["Local-first AI", "Open-source LLMs", "AI-assisted development", "MLOps", "Claude API", "Model Context Protocol"] },
-  { title: "Cyber Security", tags: ["Kali Linux", "Burp Suite", "Metasploit", "Nmap", "Hydra", "SpiderFoot", "Wireshark", "Ghidra", "Maltego"] },
-  { title: "Development & DevOps", tags: ["Git", "CI/CD", "GitHub Actions", "VS Code", "Linux", "Cloud-native architecture"] },
+  {
+    title: "Programming",
+    tags: ["Python", "JavaScript", "TypeScript", "Rust", "SQL", "KQL", "Bash", "HTML", "CSS"],
+  },
+  {
+    title: "Cloud & Infrastructure",
+    tags: [
+      "AWS",
+      "Azure",
+      "Amazon S3",
+      "Lambda",
+      "EC2",
+      "SQS",
+      "SNS",
+      "EventBridge",
+      "VPC",
+      "Docker",
+      "Terraform",
+      "Kubernetes",
+    ],
+  },
+  {
+    title: "Data Engineering",
+    tags: [
+      "Apache Kafka",
+      "Apache Airflow",
+      "dbt",
+      "Snowflake",
+      "Amazon Redshift",
+      "Microsoft Fabric",
+      "Supabase",
+      "Web scraping",
+    ],
+  },
+  {
+    title: "AI & Machine Learning",
+    tags: [
+      "Local-first AI",
+      "Open-source LLMs",
+      "AI-assisted development",
+      "Local inference",
+      "AI-integrated software",
+    ],
+  },
+  {
+    title: "Cyber Security",
+    tags: [
+      "Kali Linux",
+      "Burp Suite",
+      "Metasploit",
+      "Nmap",
+      "Hydra",
+      "SpiderFoot",
+      "Wireshark",
+      "Ghidra",
+      "Maltego",
+    ],
+  },
+  {
+    title: "Development & DevOps",
+    tags: ["Git", "CI/CD", "GitHub Actions", "VS Code", "Linux", "Cloud-native architecture"],
+  },
 ];
 
 export const architectureFlows = [
@@ -141,21 +240,33 @@ export const architectureFlows = [
     id: "data",
     label: "Data systems",
     title: "A secure path from source to insight",
-    description: "An illustrative flow based on the technologies and pipeline interests described in Uzan’s public profile.",
-    nodes: ["APIs", "Kafka / EventBridge", "SQS / SNS", "Lambda", "S3", "Snowflake / Redshift", "dbt", "Analytics / AI"],
+    description:
+      "An illustrative flow based on the technologies and pipeline interests described in Uzan’s public profile.",
+    nodes: [
+      "APIs",
+      "Kafka / EventBridge",
+      "SQS / SNS",
+      "Lambda",
+      "S3",
+      "Snowflake / Redshift",
+      "dbt",
+      "Analytics / AI",
+    ],
   },
   {
     id: "ai",
     label: "AI systems",
     title: "Local-first intelligence",
-    description: "A practical view of how local models, data, tools and automation can be combined without inventing a deployed system.",
+    description:
+      "A practical view of how local models, data, tools and automation can be combined without inventing a deployed system.",
     nodes: ["Open models", "Local inference", "Private data", "Tools", "Agents", "Automation"],
   },
   {
     id: "security",
     label: "Security work",
     title: "A defensive assessment lifecycle",
-    description: "An educational overview of a responsible assessment process; it does not execute scans or security operations.",
+    description:
+      "An educational overview of a responsible assessment process; it does not execute scans or security operations.",
     nodes: ["Scope", "Reconnaissance", "Assessment", "Analysis", "Remediation", "Reporting"],
   },
 ];
@@ -169,4 +280,17 @@ export const certificateCategories = [
   "Other Achievements",
 ] as const;
 
-export const terminalCommands = ["help", "whoami", "about", "skills", "projects", "github", "certificates", "contact", "date", "clear"];
+export type CertificateCategory = (typeof certificateCategories)[number];
+
+export const terminalCommands = [
+  "help",
+  "whoami",
+  "about",
+  "skills",
+  "projects",
+  "github",
+  "certificates",
+  "contact",
+  "date",
+  "clear",
+];

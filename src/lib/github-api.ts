@@ -51,7 +51,8 @@ function readCache(): GitHubSnapshot | null {
       !("repositories" in parsed) ||
       !("fetchedAt" in parsed) ||
       !Array.isArray(parsed.repositories)
-    ) return null;
+    )
+      return null;
     return parsed as GitHubSnapshot;
   } catch {
     return null;
@@ -69,7 +70,10 @@ function storeCache(snapshot: GitHubSnapshot) {
 
 function nextPage(linkHeader: string | null): string | null {
   if (!linkHeader) return null;
-  const next = linkHeader.split(",").map((part) => part.trim()).find((part) => part.endsWith('rel="next"'));
+  const next = linkHeader
+    .split(",")
+    .map((part) => part.trim())
+    .find((part) => part.endsWith('rel="next"'));
   const match = next?.match(/<([^>]+)>/);
   if (!match?.[1]) return null;
   try {
@@ -128,7 +132,10 @@ export async function fetchGitHubSnapshot(forceRefresh = false): Promise<GitHubS
       return {
         ...cached,
         stale: true,
-        message: error instanceof Error ? `${error.message} Showing saved data, which may be out of date.` : "GitHub is unavailable. Showing saved data, which may be out of date.",
+        message:
+          error instanceof Error
+            ? `${error.message} Showing saved data, which may be out of date.`
+            : "GitHub is unavailable. Showing saved data, which may be out of date.",
       };
     }
     throw error;
@@ -136,7 +143,11 @@ export async function fetchGitHubSnapshot(forceRefresh = false): Promise<GitHubS
 }
 
 export function availableLanguages(repositories: GitHubRepository[]): string[] {
-  return Array.from(new Set(repositories.map((repo) => repo.language).filter((value): value is string => Boolean(value)))).sort((a, b) => a.localeCompare(b));
+  return Array.from(
+    new Set(
+      repositories.map((repo) => repo.language).filter((value): value is string => Boolean(value)),
+    ),
+  ).sort((a, b) => a.localeCompare(b));
 }
 
 export function filterAndSortRepositories(
@@ -147,12 +158,16 @@ export function filterAndSortRepositories(
 ): GitHubRepository[] {
   const normalizedQuery = query.trim().toLowerCase();
   const filtered = repositories.filter((repo) => {
-    const matchesLanguage = language === "all" || (language === "other" ? !repo.language : repo.language === language);
-    const searchText = [repo.name, repo.description ?? "", repo.language ?? "", ...repo.topics].join(" ").toLowerCase();
+    const matchesLanguage =
+      language === "all" || (language === "other" ? !repo.language : repo.language === language);
+    const searchText = [repo.name, repo.description ?? "", repo.language ?? "", ...repo.topics]
+      .join(" ")
+      .toLowerCase();
     return matchesLanguage && (!normalizedQuery || searchText.includes(normalizedQuery));
   });
   return filtered.sort((a, b) => {
-    if (sort === "stars") return b.stargazers_count - a.stargazers_count || a.name.localeCompare(b.name);
+    if (sort === "stars")
+      return b.stargazers_count - a.stargazers_count || a.name.localeCompare(b.name);
     if (sort === "name") return a.name.localeCompare(b.name);
     return Date.parse(b.updated_at) - Date.parse(a.updated_at);
   });
